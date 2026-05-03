@@ -1,0 +1,40 @@
+class Planet:
+    def __init__(self, name, distance_from_sun, has_rings, moons):
+        self.name = name
+        self.distance_from_sun = distance_from_sun  # in million km
+        self.has_rings = has_rings
+        self.moons = moons
+
+    def describe(self):
+        ring_status = "has rings" if self.has_rings else "does not have rings"
+        return f"{self.name} is {self.distance_from_sun} million km from the Sun, {ring_status}, and has {self.moons} moon(s)."
+
+
+class SolarSystem:
+    def __init__(self):
+        self.planets = []
+
+    def add_planet(self, planet):
+        self.planets.append(planet)
+
+    def show_planets(self):
+        print("Solar System Planets:\n")
+        for planet in self.planets:
+            print(planet.describe())
+
+
+# Creating solar system
+solar_system = SolarSystem()
+
+# Adding planets
+solar_system.add_planet(Planet("Mercury", 58, False, 0))
+solar_system.add_planet(Planet("Venus", 108, False, 0))
+solar_system.add_planet(Planet("Earth", 150, False, 1))
+solar_system.add_planet(Planet("Mars", 228, False, 2))
+solar_system.add_planet(Planet("Jupiter", 778, True, 95))
+solar_system.add_planet(Planet("Saturn", 1427, True, 146))
+solar_system.add_planet(Planet("Uranus", 2871, True, 27))
+solar_system.add_planet(Planet("Neptune", 4495, True, 14))
+
+# Displaying data
+solar_system.show_planets()
